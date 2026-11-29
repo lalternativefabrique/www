@@ -3,5 +3,5 @@ watches:
     service: www
     space: www-production
     image_repo: rg.fr-par.scw.cloud/lalternative/www
-    node: sklet-prod-v2
+    node: sklet-prod-v4
     registry_user: nologin
