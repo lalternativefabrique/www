@@ -20,6 +20,7 @@ services:
       POSTGRES_PASSWORD: ${LALTER_DB_PASSWORD}
       PGDATA: /var/lib/postgresql/data
       PGBACKREST_STANZA: www
+      PGBACKREST_REPO1_PATH: /pgbackrest-v4
       # archive_command runs as the postgres user with this environment, so the
       # repo credentials never touch the config file on disk.
       PGBACKREST_REPO1_S3_BUCKET: lalternative-prod-backups
@@ -69,6 +70,7 @@ services:
       - wal-spool:/var/spool/pgbackrest
     env:
       PGBACKREST_STANZA: www
+      PGBACKREST_REPO1_PATH: /pgbackrest-v4
       PGHOST: postgres
       PGUSER: lalter
       PGDATABASE: lalter
@@ -80,7 +82,7 @@ services:
       PGBACKREST_REPO1_S3_KEY_SECRET: ${S3_SECRET_KEY}
 
   www:
-    image: rg.fr-par.scw.cloud/lalternative/www:20261023-0756-6567de7954b5
+    image: rg.fr-par.scw.cloud/lalternative/www:20261031-1740-8c7c63424565
     port: 8080
     depends_on: [postgres, migrate]
     env:
