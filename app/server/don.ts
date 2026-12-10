@@ -30,7 +30,15 @@ const siteURL = process.env.PUBLIC_SITE_URL;
  */
 export const donConfigured = Boolean(apiURL && apiKey && planID && siteURL);
 
-type Echec = "invalid-email" | "invalid-amount" | "unavailable" | "refused";
+type Echec =
+  | "invalid-email"
+  | "invalid-amount"
+  | "invalid-organisation"
+  | "organisations-closed"
+  | "unavailable"
+  | "refused";
+
+export type Contributeur = "particulier" | "organisation";
 
 export const creerDon = createServerFn({ method: "POST" })
   .inputValidator(
@@ -39,6 +47,9 @@ export const creerDon = createServerFn({ method: "POST" })
       email: string;
       name?: string;
       locale?: "fr" | "en";
+      contributeur?: Contributeur;
+      adresse?: string[];
+      siren?: string;
     }) => d,
   )
   .handler(async ({ data }) => {
@@ -60,6 +71,16 @@ export const creerDon = createServerFn({ method: "POST" })
       return { ok: false as const, reason: "invalid-amount" satisfies Echec };
     }
 
+    const organisation = data.contributeur === "organisation";
+    const name = (data.name ?? "").trim().slice(0, 120);
+    const adresse = (data.adresse ?? [])
+      .map((l) => l.trim().slice(0, 120))
+      .filter(Boolean)
+      .slice(0, 4);
+    if (organisation && (name === "" || adresse.length === 0)) {
+      return { ok: false as const, reason: "invalid-organisation" satisfies Echec };
+    }
+
     const locale = data.locale ?? "fr";
     const base = siteURL!.replace(/\/$/, "");
     const prefix = locale === "en" ? "/en" : "";
@@ -74,8 +95,15 @@ export const creerDon = createServerFn({ method: "POST" })
         price_id: planID,
         amount_cents: amountCents,
         email,
-        name: (data.name ?? "").trim().slice(0, 120),
+        name,
         country: "FR",
+        ...(organisation
+          ? {
+              buyer_kind: "business",
+              address_lines: adresse,
+              legal_id: (data.siren ?? "").replace(/\D/g, "").slice(0, 14),
+            }
+          : {}),
         // Lungor refuses anything that is not absolute https.
         success_url: `${base}${prefix}/pot/merci`,
         cancel_url: `${base}${prefix}/pot`,
@@ -86,10 +114,16 @@ export const creerDon = createServerFn({ method: "POST" })
     });
 
     if (!res.ok) {
-      // The body carries Lungor's reason (amount out of range, plan closed).
-      // It is logged rather than returned: it describes the catalogue, and the
-      // visitor can act on none of it.
-      console.error("lungor checkout refused", res.status, await res.text());
+      // Lungor's message is logged, never shown: only the two refusals a
+      // visitor can act on are told apart.
+      const detail = await res.text();
+      console.error("lungor checkout refused", res.status, detail);
+      if (detail.includes("business_buyers_not_accepted")) {
+        return { ok: false as const, reason: "organisations-closed" satisfies Echec };
+      }
+      if (res.status === 400 && detail.includes("billing address")) {
+        return { ok: false as const, reason: "invalid-organisation" satisfies Echec };
+      }
       return { ok: false as const, reason: "refused" satisfies Echec };
     }
 

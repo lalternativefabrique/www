@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocale } from '@/lib/i18n'
-import { bornes, creerDon } from '@/server/don'
+import { bornes, creerDon, type Contributeur } from '@/server/don'
 
 const CONTACT = 'contact@lalter.org'
 
@@ -8,7 +8,7 @@ const MONTANTS = [500, 1000, 2500, 5000]
 const DEFAUT = 2500
 
 type Etat = 'repos' | 'envoi' | 'erreur'
-type Champ = 'montant' | 'email' | null
+type Champ = 'montant' | 'email' | 'nom' | 'adresse' | null
 
 /**
  * Reads a typed amount as cents. Accepts the comma French keyboards produce,
@@ -57,7 +57,21 @@ const copy = {
     emailAide: "Pour vous recontacter au sujet de cette contribution, et rien d'autre.",
     nomLabel: 'Nom (facultatif)',
     nomPlaceholder: 'Pour la facture',
-    nomAide: 'Personne ou société, tel que ça doit apparaître sur la facture.',
+    nomAide: 'Tel que ça doit apparaître sur la facture.',
+    contributeurLegende: 'Vous contribuez en tant que',
+    contributeurs: {
+      particulier: 'Particulier',
+      organisation: 'Association ou entreprise',
+    },
+    raisonSocialeLabel: 'Raison sociale',
+    raisonSocialePlaceholder: 'Association Les Amis du Quartier',
+    adresseLabel: 'Adresse',
+    adressePlaceholder: '12 rue de la Paix',
+    villeLabel: 'Code postal et ville',
+    villePlaceholder: '75002 Paris',
+    sirenLabel: 'SIREN (facultatif)',
+    organisationAide:
+      "La facture est établie à ce nom et à cette adresse. Ce n'est pas un reçu fiscal.",
     soumettre: (m: string) => `Contribuer à hauteur de ${m}`,
     redirection: 'Redirection…',
     redirectionAnnonce: 'Redirection vers la page de paiement.',
@@ -71,6 +85,9 @@ const copy = {
       montantMax: `Le maximum en ligne est de 5 000 €. Au-delà, écrivez-nous à ${CONTACT}.`,
       emailVide: 'Indiquez une adresse email : elle nous permet de vous retrouver.',
       emailInvalide: 'Cette adresse ne semble pas valide.',
+      raisonSocialeVide: 'Indiquez le nom de la structure, tel qu’il doit figurer sur la facture.',
+      adresseVide: 'Indiquez l’adresse de facturation : une facture à une structure doit la porter.',
+      organisationsFermees: `Les contributions au nom d'une structure ne sont pas encore ouvertes en ligne. Écrivez-nous à ${CONTACT}.`,
       serveur: `Le paiement n'est pas joignable pour le moment. Réessayez dans un instant, ou écrivez-nous à ${CONTACT}.`,
       refuse:
         'Ce montant a été refusé. Il doit être compris entre 1 € et 5 000 €.',
@@ -103,7 +120,21 @@ const copy = {
     emailAide: 'To reach you about this contribution, and nothing else.',
     nomLabel: 'Name (optional)',
     nomPlaceholder: 'For the invoice',
-    nomAide: 'Person or company, as it should appear on the invoice.',
+    nomAide: 'As it should appear on the invoice.',
+    contributeurLegende: 'You contribute as',
+    contributeurs: {
+      particulier: 'An individual',
+      organisation: 'An association or a company',
+    },
+    raisonSocialeLabel: 'Legal name',
+    raisonSocialePlaceholder: 'Neighbourhood Friends Association',
+    adresseLabel: 'Address',
+    adressePlaceholder: '12 rue de la Paix',
+    villeLabel: 'Postcode and city',
+    villePlaceholder: '75002 Paris',
+    sirenLabel: 'SIREN (optional)',
+    organisationAide:
+      'The invoice is made out to this name and address. It is not a tax receipt.',
     soumettre: (m: string) => `Contribute ${m}`,
     redirection: 'Redirecting…',
     redirectionAnnonce: 'Redirecting to the payment page.',
@@ -117,6 +148,9 @@ const copy = {
       montantMax: `The online maximum is €5,000. Above that, write to us at ${CONTACT}.`,
       emailVide: 'Enter an email address: it lets us find your contribution.',
       emailInvalide: 'That address does not look valid.',
+      raisonSocialeVide: 'Enter the organisation’s name, as it should appear on the invoice.',
+      adresseVide: 'Enter the billing address: an invoice to an organisation must carry it.',
+      organisationsFermees: `Contributions on behalf of an organisation are not open online yet. Write to us at ${CONTACT}.`,
       serveur: `Payment is unreachable right now. Try again in a moment, or write to us at ${CONTACT}.`,
       refuse: 'That amount was refused. It must be between €1 and €5,000.',
     },
@@ -130,12 +164,17 @@ export function Participation() {
   const [montant, setMontant] = useState(String(DEFAUT / 100))
   const [email, setEmail] = useState('')
   const [nom, setNom] = useState('')
+  const [contributeur, setContributeur] = useState<Contributeur>('particulier')
+  const [adresse, setAdresse] = useState('')
+  const [ville, setVille] = useState('')
+  const [siren, setSiren] = useState('')
   const [etat, setEtat] = useState<Etat>('repos')
   const [soumis, setSoumis] = useState(false)
   const [erreurGlobale, setErreurGlobale] = useState('')
 
   const cents = centimes(montant)
   const enCours = etat === 'envoi'
+  const organisation = contributeur === 'organisation'
 
   function erreurDe(champ: Exclude<Champ, null>): string {
     if (!soumis) return ''
@@ -146,6 +185,14 @@ export function Participation() {
       if (cents > bornes.maxCents) return t.erreurs.montantMax
       return ''
     }
+    if (champ === 'nom') {
+      return organisation && nom.trim() === '' ? t.erreurs.raisonSocialeVide : ''
+    }
+    if (champ === 'adresse') {
+      return organisation && (adresse.trim() === '' || ville.trim() === '')
+        ? t.erreurs.adresseVide
+        : ''
+    }
     if (email.trim() === '') return t.erreurs.emailVide
     if (!email.includes('@')) return t.erreurs.emailInvalide
     return ''
@@ -153,6 +200,8 @@ export function Participation() {
 
   const erreurMontant = erreurDe('montant')
   const erreurEmail = erreurDe('email')
+  const erreurNom = erreurDe('nom')
+  const erreurAdresse = erreurDe('adresse')
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -164,7 +213,9 @@ export function Participation() {
       valeur === null ||
       valeur < bornes.minCents ||
       valeur > bornes.maxCents ||
-      !email.includes('@')
+      !email.includes('@') ||
+      (organisation &&
+        (nom.trim() === '' || adresse.trim() === '' || ville.trim() === ''))
     ) {
       return
     }
@@ -172,12 +223,22 @@ export function Participation() {
     setEtat('envoi')
     try {
       const res = await creerDon({
-        data: { amountCents: valeur, email, name: nom, locale },
+        data: {
+          amountCents: valeur,
+          email,
+          name: nom,
+          locale,
+          contributeur,
+          ...(organisation ? { adresse: [adresse, ville], siren } : {}),
+        },
       })
       if (!res.ok) {
-        setErreurGlobale(
-          res.reason === 'invalid-amount' ? t.erreurs.refuse : t.erreurs.serveur,
-        )
+        const messages: Partial<Record<typeof res.reason, string>> = {
+          'invalid-amount': t.erreurs.refuse,
+          'invalid-organisation': t.erreurs.adresseVide,
+          'organisations-closed': t.erreurs.organisationsFermees,
+        }
+        setErreurGlobale(messages[res.reason] ?? t.erreurs.serveur)
         setEtat('erreur')
         return
       }
@@ -289,22 +350,107 @@ export function Participation() {
               </p>
             ) : null}
 
+            <fieldset className="mt-8 border-0 p-0">
+              <legend className="label opacity-70">{t.contributeurLegende}</legend>
+              <div className="mt-2 grid grid-cols-2 gap-px bg-current">
+                {(['particulier', 'organisation'] as const).map((c) => (
+                  <label
+                    key={c}
+                    className={`label cursor-pointer bg-accent-secondary px-3 py-3 text-center focus-within:ring-2 focus-within:ring-bg focus-within:ring-inset ${
+                      contributeur === c ? 'bg-bg text-accent-secondary' : 'hover:opacity-70'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="don-contributeur"
+                      value={c}
+                      checked={contributeur === c}
+                      onChange={() => setContributeur(c)}
+                      className="sr-only"
+                    />
+                    {t.contributeurs[c]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
             <label htmlFor="don-nom" className="label mt-8 block opacity-70">
-              {t.nomLabel}
+              {organisation ? t.raisonSocialeLabel : t.nomLabel}
             </label>
             <input
               id="don-nom"
               type="text"
-              autoComplete="name"
+              autoComplete={organisation ? 'organization' : 'name'}
+              required={organisation}
               value={nom}
               onChange={(e) => setNom(e.target.value)}
-              placeholder={t.nomPlaceholder}
-              aria-describedby="don-nom-aide"
-              className={`${champClass} mt-2`}
+              placeholder={organisation ? t.raisonSocialePlaceholder : t.nomPlaceholder}
+              aria-invalid={Boolean(erreurNom)}
+              aria-describedby={`don-nom-aide${erreurNom ? ' don-nom-erreur' : ''}`}
+              className={`${champClass} mt-2 ${erreurNom ? 'border-warm' : ''}`}
             />
             <p id="don-nom-aide" className="mt-2 text-sm opacity-90">
-              {t.nomAide}
+              {organisation ? t.organisationAide : t.nomAide}
             </p>
+            {erreurNom ? (
+              <p id="don-nom-erreur" className="mt-2 text-sm text-warm">
+                {erreurNom}
+              </p>
+            ) : null}
+
+            {organisation ? (
+              <>
+                <label htmlFor="don-adresse" className="label mt-8 block opacity-70">
+                  {t.adresseLabel}
+                </label>
+                <input
+                  id="don-adresse"
+                  type="text"
+                  autoComplete="address-line1"
+                  required
+                  value={adresse}
+                  onChange={(e) => setAdresse(e.target.value)}
+                  placeholder={t.adressePlaceholder}
+                  aria-invalid={Boolean(erreurAdresse)}
+                  aria-describedby={erreurAdresse ? 'don-adresse-erreur' : undefined}
+                  className={`${champClass} mt-2 ${erreurAdresse ? 'border-warm' : ''}`}
+                />
+
+                <label htmlFor="don-ville" className="label mt-6 block opacity-70">
+                  {t.villeLabel}
+                </label>
+                <input
+                  id="don-ville"
+                  type="text"
+                  autoComplete="address-level2"
+                  required
+                  value={ville}
+                  onChange={(e) => setVille(e.target.value)}
+                  placeholder={t.villePlaceholder}
+                  aria-invalid={Boolean(erreurAdresse)}
+                  aria-describedby={erreurAdresse ? 'don-adresse-erreur' : undefined}
+                  className={`${champClass} mt-2 ${erreurAdresse ? 'border-warm' : ''}`}
+                />
+                {erreurAdresse ? (
+                  <p id="don-adresse-erreur" className="mt-2 text-sm text-warm">
+                    {erreurAdresse}
+                  </p>
+                ) : null}
+
+                <label htmlFor="don-siren" className="label mt-6 block opacity-70">
+                  {t.sirenLabel}
+                </label>
+                <input
+                  id="don-siren"
+                  type="text"
+                  inputMode="numeric"
+                  value={siren}
+                  onChange={(e) => setSiren(e.target.value.replace(/[^0-9 ]/g, ''))}
+                  placeholder="123 456 789"
+                  className={`${champClass} mt-2`}
+                />
+              </>
+            ) : null}
           </fieldset>
 
           <button

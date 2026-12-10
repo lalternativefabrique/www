@@ -56,8 +56,9 @@ function MentionsLegalesPage() {
         <p>
           Le paiement est opéré par Lungor, sur sa propre page sécurisée. Aucune
           donnée de carte bancaire ne transite par ce site ni n'y est
-          conservée&nbsp;; seules l'adresse électronique et, le cas échéant, la
-          raison sociale nécessaires à la facturation lui sont transmises.
+          conservée&nbsp;; seules l'adresse électronique et, le cas échéant, le
+          nom, ainsi que l'adresse et le SIREN d'une association ou d'une
+          entreprise, nécessaires à la facturation lui sont transmis.
         </p>
         <p>
           Ce site ne publie pas de conditions générales de vente distinctes ni
