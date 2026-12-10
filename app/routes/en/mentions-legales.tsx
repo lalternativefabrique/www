@@ -51,7 +51,8 @@ function LegalNoticePageEn() {
         <p>
           Payment is handled by Lungor, on its own secure page. No card details
           pass through this site or are stored here; only the email address
-          and, where given, the billing name are passed on.
+          and, where given, the billing name, plus the address and SIREN of an
+          association or a company, are passed on.
         </p>
         <p>
           This site publishes no separate terms of sale and no separate privacy

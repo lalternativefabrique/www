@@ -46,7 +46,7 @@ export const SITE_EN: Site = {
   },
 }
 
-export const LEGAL_UPDATED_AT = '2026-09-05'
+export const LEGAL_UPDATED_AT = '2026-12-10'
 
 export const LEGAL_CLASSNAMES = {
   root: 'mx-auto w-full max-w-3xl px-6 py-16 sm:py-24',
