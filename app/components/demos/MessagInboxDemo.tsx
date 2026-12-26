@@ -8,7 +8,7 @@ const fr = {
   counter: (n: number) => `${n} messages`,
   rows: [
     {
-      from: 'Camille Roy',
+      from: 'Atelier Nord',
       subject: 'Compte rendu de lundi',
       preview: 'Les points qu’on a laissés ouverts…',
       at: '09:12',
@@ -22,7 +22,7 @@ const fr = {
       origin: 'orange.fr',
     },
     {
-      from: 'Julien Meyer',
+      from: 'Imprimerie Vidal',
       subject: 'Re: planning de mars',
       preview: 'Ça me va pour le 12, je bloque…',
       at: '08:30',
@@ -36,9 +36,9 @@ const fr = {
       origin: 'Outlook',
     },
     {
-      from: 'Nadia Belkacem',
+      from: 'Bureau de contrôle',
       subject: 'Photos du chantier',
-      preview: 'Je t’envoie les dernières prises…',
+      preview: 'Voici les dernières prises de vue…',
       at: '07:21',
       origin: 'orange.fr',
     },

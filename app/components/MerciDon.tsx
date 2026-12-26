@@ -11,7 +11,6 @@ const textes = {
       titre: 'Merci infiniment.',
       corps: [
         'Votre don est bien arrivé. Il va nous aider énormément : il paie d’abord ce qui fait tourner les applications, serveurs, stockage, envoi des e-mails, puis les compétences dont le projet a besoin.',
-        'Rien n’est caché : nos dépenses sont publiées chaque mois, chiffre par chiffre. Vous pourrez voir où va votre contribution.',
       ],
     },
     pending: {
@@ -35,10 +34,9 @@ const textes = {
         'Si votre paiement a abouti, il est enregistré et une facture est établie : écrivez-nous si vous souhaitez la recevoir.',
       ],
     },
-    voirCouts: 'Voir où va l’argent',
+    applications: 'Voir les applications',
     reessayer: 'Réessayer',
-    projets: 'Voir les projets',
-    couts: '/couts',
+    outils: '/outils',
     pot: '/pot',
   },
   en: {
@@ -47,7 +45,6 @@ const textes = {
       titre: 'Thank you so much.',
       corps: [
         'Your donation has arrived. It will help us enormously: it first pays for what keeps the applications running, servers, storage, email delivery, then for the skills the project needs.',
-        'Nothing is hidden: our spending is published every month, figure by figure. You will be able to see where your contribution goes.',
       ],
     },
     pending: {
@@ -69,10 +66,9 @@ const textes = {
         'If your payment went through, it is recorded and an invoice is issued: write to us if you would like to receive it.',
       ],
     },
-    voirCouts: 'See where the money goes',
+    applications: 'See the applications',
     reessayer: 'Try again',
-    projets: 'See the projects',
-    couts: '/en/costs',
+    outils: '/en/outils',
     pot: '/en/pot',
   },
 } as const
@@ -108,8 +104,6 @@ export function MerciDon({ locale }: { locale: 'fr' | 'en' }) {
   const bloc = t[statut]
   const bouton =
     'label inline-flex w-fit items-center gap-3 border-2 border-current px-6 py-3 hover:bg-bg hover:text-accent-secondary'
-  const lien =
-    'label inline-flex w-fit items-center gap-2 self-center border-b-2 border-current pb-1 hover:opacity-70'
 
   return (
     <section className="bg-accent-secondary text-bg">
@@ -134,14 +128,9 @@ export function MerciDon({ locale }: { locale: 'fr' | 'en' }) {
                 {t.reessayer} <span aria-hidden>→</span>
               </a>
             ) : (
-              <>
-                <a href={t.couts} className={bouton}>
-                  {t.voirCouts} <span aria-hidden>→</span>
-                </a>
-                <a href={t.pot} className={lien}>
-                  {t.projets} <span aria-hidden>→</span>
-                </a>
-              </>
+              <a href={t.outils} className={bouton}>
+                {t.applications} <span aria-hidden>→</span>
+              </a>
             )}
           </div>
         )}

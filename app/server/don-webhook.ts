@@ -67,12 +67,9 @@ function corpsMerci(siteURL: string): string {
 <p style="font-size:17px;line-height:1.6">Bonjour,</p>
 <p style="font-size:17px;line-height:1.6">Votre don est bien arrivé, et il va nous aider énormément.</p>
 <p style="font-size:17px;line-height:1.6"><strong>Ce que votre geste rend possible.</strong> L'Alternative Fabrique fait tourner des applications sobres, éthiques et hébergées en Europe, sans publicité ni revente de données. Votre don paie d'abord ce qui les fait vivre : serveurs, stockage, envoi des e-mails. Au-delà, il nous permet de faire appel aux compétences dont le projet a besoin.</p>
-<p style="font-size:17px;line-height:1.6"><strong>Rien n'est caché.</strong> Nos dépenses sont publiées chaque mois, chiffre par chiffre : vous pourrez voir où va votre contribution.</p>
-<p style="margin:32px 0"><a href="${base}/couts" style="display:inline-block;border:2px solid #1d1d1b;padding:12px 24px;color:#1d1d1b;text-decoration:none;font:600 14px system-ui,sans-serif">Voir où va l'argent →</a></p>
+<p style="margin:32px 0"><a href="${base}/outils" style="display:inline-block;border:2px solid #1d1d1b;padding:12px 24px;color:#1d1d1b;text-decoration:none;font:600 14px system-ui,sans-serif">Voir les applications →</a></p>
 <p style="font-size:17px;line-height:1.6">Chaque don, petit ou grand, nous rend un peu plus indépendants. Vous en faites partie désormais.</p>
 <p style="font-size:17px;line-height:1.6">Avec toute notre gratitude,<br>L'équipe de L'Alternative Fabrique</p>
-<hr style="border:0;border-top:1px solid #1d1d1b33;margin:32px 0">
-<p style="font-size:14px;line-height:1.6;opacity:.8">Envie d'aller plus loin ? Vous pouvez aussi donner un peu de votre temps ou de votre savoir-faire : <a href="${base}/participer" style="color:#1d1d1b">participer au projet</a>.</p>
 </div></body></html>`
 }
 

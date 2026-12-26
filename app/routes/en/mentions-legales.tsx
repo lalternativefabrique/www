@@ -41,9 +41,9 @@ function LegalNoticePageEn() {
         </p>
       </Section>
 
-      <Section title="Contributions to projects" classNames={LEGAL_CLASSNAMES}>
+      <Section title="Contributions" classNames={LEGAL_CLASSNAMES}>
         <p>
-          The "Projects" page accepts a one-off contribution between €1 and
+          The "Support us" page accepts a one-off contribution between €1 and
           €5,000. It is not a donation to a charity and no tax receipt is
           issued: the publisher is a sole trader. An invoice is issued and sent on request.
           The payment happens once, never recurs and opens no subscription.
@@ -65,10 +65,10 @@ function LegalNoticePageEn() {
         <p>
           The publisher is the controller for the data collected here. This site
           collects only what you hand it: the email address given to receive the
-          review, and the name, email address and message sent through the
-          contact form when it carries an application to take part. A question
-          sent through that same form is not stored: it is handed to your own
-          mail client and reaches us as an email.
+          review, and the one attached to a comment. A message written in the
+          contact form is not stored: it is handed to your own mail client and
+          reaches us as an email. Applications to take part sent before that
+          option was removed are still kept under the same rules.
         </p>
         <p>
           That data serves only to answer you and to send you the review. It is

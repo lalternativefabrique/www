@@ -22,24 +22,21 @@ export function useLocale(): Locale {
 export const chrome = {
   fr: {
     nav: [
-      { to: '/coulisses', label: 'Les coulisses' },
-      { to: '/pot', label: 'Financement' },
-      { to: '/participer', label: 'Participer' },
-      { to: '/blog', label: 'Revue' },
-      { to: '/a-propos', label: 'À propos' },
+      { to: '/', hash: 'socle', label: 'Le socle' },
+      { to: '/pot', hash: undefined, label: 'Soutenir' },
+      { to: '/blog', hash: undefined, label: 'Revue' },
+      { to: '/a-propos', hash: undefined, label: 'À propos' },
+      { to: '/contact', hash: undefined, label: 'Contact' },
     ],
     action: { to: '/outils', hash: undefined, label: 'Applications' },
-    more: [
-      { to: '/projets', label: 'Projets' },
-      { to: '/litterature', label: 'Littérature technique' },
-    ],
+    more: [{ to: '/litterature', hash: undefined, label: 'Littérature technique' }],
     home: "L'Alternative Fabrique — accueil",
     mainNav: 'Navigation principale',
     footerTagline:
-      "Nous reprenons nos moyens de produire en ligne. Utiliser une application finance la suivante.",
+      "Les outils numériques du quotidien, conçus et hébergés en France.",
     navHeading: 'Navigation',
     contactHeading: 'Contact',
-    motto: 'Nos outils, nos règles',
+    motto: 'La fabrique numérique souveraine',
     switchTo: 'English',
     switchPath: '/en',
     legal: [
@@ -86,21 +83,21 @@ export const chrome = {
   },
   en: {
     nav: [
-      { to: '/en/projets', label: 'Projects' },
-      { to: '/en/pot', label: 'Funding' },
-      { to: '/en/take-part', label: 'Take part' },
-      { to: '/en/blog', label: 'Review' },
-      { to: '/en/a-propos', label: 'About' },
+      { to: '/en', hash: 'socle', label: 'Foundation' },
+      { to: '/en/pot', hash: undefined, label: 'Support us' },
+      { to: '/en/blog', hash: undefined, label: 'Review' },
+      { to: '/en/a-propos', hash: undefined, label: 'About' },
+      { to: '/en/contact', hash: undefined, label: 'Contact' },
     ],
     action: { to: '/en/outils', hash: undefined, label: 'Applications' },
-    more: [{ to: '/en/literature', label: 'Technical literature' }],
+    more: [{ to: '/en/literature', hash: undefined, label: 'Technical literature' }],
     home: "L'Alternative Fabrique — home",
     mainNav: 'Main navigation',
     footerTagline:
-      'We are taking back our means of producing online. Using one application funds the next.',
+      'Everyday digital tools, designed and hosted in France.',
     navHeading: 'Navigation',
     contactHeading: 'Contact',
-    motto: 'Our tools, our rules',
+    motto: 'The sovereign digital workshop',
     switchTo: 'Français',
     switchPath: '/',
     legal: [

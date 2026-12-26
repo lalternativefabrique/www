@@ -7,7 +7,7 @@ export function Footer() {
   const locale = useLocale()
   const t = chrome[locale]
   return (
-    <footer className="mt-32 border-t-2 border-text">
+    <footer className="border-t border-text/20">
       <div className="mx-auto w-full max-w-7xl px-6 py-12">
         <div className="grid gap-10 sm:grid-cols-12">
           <div className="sm:col-span-6">
@@ -21,8 +21,8 @@ export function Footer() {
             <p className="label text-text/50">{t.navHeading}</p>
             <ul className="mt-4 space-y-2 text-base">
               {[...t.nav, ...t.more].map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="hover:text-accent-primary">
+                <li key={link.label}>
+                  <Link to={link.to} hash={link.hash} className="hover:text-accent-primary">
                     {link.label}
                   </Link>
                 </li>

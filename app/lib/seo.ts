@@ -156,16 +156,12 @@ export function jsonLd(data: unknown) {
  *
  * Each tool ships on its own name, so nothing in the URLs themselves ties them
  * back here. sameAs is what states the link: answer engines resolve an entity
- * from consistent co-occurrence, and without it Spore and the fabrique read as
+ * from consistent co-occurrence, and without it Messag and the fabrique read as
  * two unrelated things.
  */
 export const PRODUCT_URLS = [
-  'https://synthiz.com',
-  'https://sporee.fr',
-  'https://partagg.fr',
-  'https://lungor.fr',
-  'https://skalpai.dev',
-  'https://lalter.fr',
+  'https://epingl.fr',
+  'https://messag.eco',
 ] as const
 
 /** Publisher identity, reused as the Article publisher. */
@@ -178,5 +174,5 @@ export const ORGANIZATION = {
   logo: `${SITE_URL}/apple-touch-icon.png`,
   sameAs: PRODUCT_URLS,
   description:
-    "Des applications pour reprendre nos moyens de produire en ligne : connaissance, technique, communication, financement.",
+    "La Fabrique conçoit et construit les outils numériques du quotidien : Epingl, l'espace de travail numérique, Messag, la messagerie, et bientôt Buul, la recherche locale.",
 } as const

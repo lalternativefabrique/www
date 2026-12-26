@@ -7,7 +7,7 @@ export function Header() {
   const t = chrome[locale]
 
   return (
-    <header className="border-b-2 border-text">
+    <header className="border-b border-text/20">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6 px-6 py-5 sm:py-6">
         <Link
           to={locale === 'en' ? '/en' : '/'}
@@ -23,8 +23,10 @@ export function Header() {
         >
           {t.nav.map((link) => (
             <Link
-              key={link.to}
+              key={link.label}
               to={link.to}
+              hash={link.hash}
+              activeOptions={{ includeHash: Boolean(link.hash) }}
               className="label text-text/80 transition-colors hover:text-accent-primary"
               activeProps={{ className: 'label text-accent-primary' }}
             >

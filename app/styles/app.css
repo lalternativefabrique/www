@@ -124,16 +124,13 @@
   --color-ring: hsl(var(--ring));
 }
 
-/*
- * L'Alter — editorial visual identity.
- * Magazine-inspired, calm, never preachy.
- */
 :root {
-  --color-bg: #efede8;
-  --color-text: #141414;
-  --color-accent-primary: #d52b1e;
-  --color-accent-secondary: #141414;
-  --color-warm: #e4e1d9;
+  --color-bg: #ffffff;
+  --color-text: #082a32;
+  --color-accent-primary: #0b5c69;
+  --color-accent-secondary: #0b3a44;
+  --color-warm: #e6f0ef;
+  --color-peach: #ffc2a3;
 
   --font-heading: 'Archivo', system-ui, sans-serif;
   --font-body: 'Archivo', system-ui, sans-serif;
@@ -146,6 +143,7 @@
   --color-accent-primary: var(--color-accent-primary);
   --color-accent-secondary: var(--color-accent-secondary);
   --color-warm: var(--color-warm);
+  --color-peach: var(--color-peach);
 
   --font-heading: var(--font-heading);
   --font-body: var(--font-body);
@@ -179,51 +177,37 @@ h3,
 h4 {
   font-family: var(--font-heading);
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: -0.025em;
-  line-height: 0.95;
-}
-
-.display-xxl {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: clamp(2.25rem, 11vw, 7rem);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
 }
 
 .display-xl {
   font-family: var(--font-heading);
   font-weight: 800;
-  text-transform: uppercase;
-  font-size: clamp(3.5rem, 10vw, 5.5rem);
-  line-height: 0.9;
+  font-size: clamp(2.25rem, 4.8vw, 4rem);
+  line-height: 1.03;
   letter-spacing: -0.035em;
 }
 
 .display-lg {
   font-family: var(--font-heading);
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: -0.03em;
-  font-size: clamp(2.5rem, 6vw, 3.75rem);
-  line-height: 0.95;
+  font-size: clamp(1.85rem, 3.5vw, 3rem);
+  line-height: 1.05;
 }
 
 .display-card {
   font-family: var(--font-heading);
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: -0.03em;
-  font-size: clamp(1.75rem, 9vw, 3.5rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
   line-height: 1;
 }
 
 .display-column {
   font-family: var(--font-heading);
   font-weight: 800;
-  text-transform: uppercase;
   letter-spacing: -0.03em;
   font-size: clamp(1.75rem, 6vw, 5.5rem);
   line-height: 1;
@@ -275,20 +259,10 @@ h4 {
   background-color: var(--color-text);
 }
 
-/* Small caps nav label */
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-@keyframes orbit-page {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
 }
 
 @keyframes defile {
@@ -311,6 +285,13 @@ h4 {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+@keyframes epingle {
+  from {
+    opacity: 0;
+    transform: translateY(-2.5rem);
+  }
 }
 
 @keyframes carte {

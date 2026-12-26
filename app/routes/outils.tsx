@@ -1,6 +1,5 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { AppIcone } from '@/components/AppIcone'
-import { Conviction } from '@/components/Conviction'
 import { demos } from '@/components/demos'
 import { ancreApplication, applications, type Application } from '@/content/catalogue'
 import { ORGANIZATION, SITE_URL, jsonLd, seo } from '@/lib/seo'
@@ -9,7 +8,7 @@ import { LienSection } from '@/components/LienSection'
 const outilsSeo = seo({
   title: "Les applications — L'Alternative Fabrique",
   description:
-    "Les applications de L'Alternative Fabrique : Synthiz, Spore, Partage, Messag, Lungor, Skalpai et L'Alter. Les utiliser finance les projets suivants.",
+    "Les applications de L'Alternative Fabrique : Epingl, Messag, Buul et Epingl Agents.",
   path: '/outils',
 })
 
@@ -54,7 +53,7 @@ const accentClass: Record<Application['accent'], string> = {
 function action(application: Application) {
   if (application.statut === 'Disponible') return `Ouvrir ${application.name}`
   if (application.statut === 'Bêta') return 'Essayer la bêta'
-  if (application.statut === 'Bêta sur invitation') return 'Demander une invitation'
+  if (application.statut === 'Disponible sur invitation') return `Aller sur ${application.name}`
   return null
 }
 
@@ -63,18 +62,10 @@ function OutilsPage() {
     <div>
       <section className="border-b-2 border-text">
         <div className="mx-auto w-full max-w-7xl px-6 py-20 sm:py-28">
-          <p className="label text-text/60">La preuve</p>
-          <h1 className="display-xl mt-6">Les applications</h1>
+          <h1 className="display-xl">Les applications</h1>
           <p className="chapeau mt-8 max-w-2xl">
-            Chacune reprend un moyen précis. Grâce à une organisation
-            commune, en utiliser une finance toutes les autres.
+            Epingl, Messag et Buul, puis Epingl Agents pour les entreprises.
           </p>
-          <Link
-            to="/projets"
-            className="label mt-8 inline-flex w-fit items-center gap-2 text-accent-primary hover:underline"
-          >
-            Les projets que votre usage finance <span aria-hidden>→</span>
-          </Link>
         </div>
       </section>
 
@@ -95,7 +86,7 @@ function OutilsPage() {
                   </p>
                   <div className="mt-6 flex items-center gap-5">
                     <AppIcone application={application} size="lg" />
-                    <h2 className="display-card sm:text-8xl">{application.name}<LienSection ancre={ancreApplication(application.name)} /></h2>
+                    <h2 className="display-card">{application.name}<LienSection ancre={ancreApplication(application.name)} /></h2>
                   </div>
                 </div>
 
@@ -109,10 +100,6 @@ function OutilsPage() {
                     <div className="flex gap-3">
                       <dt className="label shrink-0 opacity-60">Pour</dt>
                       <dd className="opacity-90">{application.pour}</dd>
-                    </div>
-                    <div className="flex gap-3">
-                      <dt className="label shrink-0 opacity-60">Pilier</dt>
-                      <dd className="opacity-90">{application.pilier}</dd>
                     </div>
                     {application.prix ? (
                       <div className="flex gap-3">
@@ -134,14 +121,6 @@ function OutilsPage() {
                       Pas encore ouverte
                     </p>
                   )}
-                  {application.projet ? (
-                    <Link
-                      to="/paiement"
-                      className="label mt-6 inline-flex w-fit items-center gap-2 border-b-2 border-current pb-1 hover:opacity-70"
-                    >
-                      {application.projet} <span aria-hidden>→</span>
-                    </Link>
-                  ) : null}
                 </div>
               </div>
               {Demo ? (
@@ -153,31 +132,6 @@ function OutilsPage() {
           </section>
         )
       })}
-
-      <Conviction inverse />
-
-      <section id="ce-qui-les-relie" className="scroll-mt-6">
-        <div className="mx-auto w-full max-w-3xl px-6 py-20 sm:py-28">
-          <p className="label text-accent-primary">Ce qui les relie</p>
-          <h2 className="font-heading mt-6 text-4xl leading-tight sm:text-5xl">
-            Utiliser, c'est financer la suite.
-          <LienSection ancre="ce-qui-les-relie" /></h2>
-          <div className="prose-editorial mt-10 text-text/85">
-            <p>
-              Grâce à une organisation commune, un seul financement fait
-              vivre toutes les applications. Ce que vous payez pour l'une
-              finance les autres : celles qui existent, celles en bêta,
-              celles qui arrivent et celles qui restent à imaginer.
-            </p>
-          </div>
-          <Link
-            to="/projets"
-            className="label mt-10 inline-flex w-fit items-center gap-3 border-2 border-text px-6 py-3 hover:bg-text hover:text-bg"
-          >
-            Voir les projets <span aria-hidden>→</span>
-          </Link>
-        </div>
-      </section>
     </div>
   )
 }

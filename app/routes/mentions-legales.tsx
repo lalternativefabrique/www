@@ -42,11 +42,11 @@ function MentionsLegalesPage() {
       </Section>
 
       <Section
-        title="Contributions aux projets"
+        title="Contributions"
         classNames={LEGAL_CLASSNAMES}
       >
         <p>
-          La page « Financement » permet de verser une contribution unique, d'un
+          La page « Soutenir » permet de verser une contribution unique, d'un
           montant compris entre 1&nbsp;€ et 5&nbsp;000&nbsp;€. Il ne s'agit pas
           d'un don à une association et aucun reçu fiscal n'est délivré&nbsp;:
           l'éditeur est une entreprise individuelle. Une facture est établie
@@ -75,11 +75,11 @@ function MentionsLegalesPage() {
         <p>
           L'éditeur est responsable du traitement des données collectées ici. Ce
           site ne collecte que ce que vous lui remettez&nbsp;: l'adresse
-          électronique confiée pour recevoir la revue, ainsi que les nom,
-          adresse électronique et message envoyés par le formulaire de contact
-          lorsqu'il s'agit d'une candidature à participer. Une question posée
-          par ce même formulaire n'est pas enregistrée&nbsp;: elle est remise à
-          votre logiciel de messagerie et nous parvient par courriel.
+          électronique confiée pour recevoir la revue, et celle qui accompagne un
+          commentaire. Un message écrit dans le formulaire de contact n'est pas
+          enregistré&nbsp;: il est remis à votre logiciel de messagerie et nous
+          parvient par courriel. Les candidatures à participer envoyées avant la
+          suppression de ce choix restent conservées selon les mêmes règles.
         </p>
         <p>
           Ces données servent exclusivement à vous répondre et à vous adresser
