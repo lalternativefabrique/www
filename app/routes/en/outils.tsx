@@ -1,17 +1,16 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { AppIcone } from '@/components/AppIcone'
 import { ancreApplication } from '@/content/catalogue'
-import { Conviction } from '@/components/Conviction'
 import { demos } from '@/components/demos'
 import type { Application } from '@/content/catalogue'
-import { applicationsEn, pilierEn, statutEn } from '@/content/catalogue.en'
+import { applicationsEn, statutEn } from '@/content/catalogue.en'
 import { ORGANIZATION, SITE_URL, jsonLd, seo } from '@/lib/seo'
 import { LienSection } from '@/components/LienSection'
 
 const outilsSeo = seo({
   title: "The applications — L'Alternative Fabrique",
   description:
-    "The applications of L'Alternative Fabrique: Synthiz, Spore, Partage, Messag, Lungor, Skalpai and L'Alter. Using them funds the projects that follow.",
+    "The applications of L'Alternative Fabrique: Epingl, Messag, Buul and Epingl Agents.",
   path: '/en/outils',
   locale: 'en',
   alternate: { fr: '/outils', en: '/en/outils' },
@@ -58,7 +57,7 @@ const accentClass: Record<Application['accent'], string> = {
 function action(application: Application) {
   if (application.statut === 'Disponible') return `Open ${application.name}`
   if (application.statut === 'Bêta') return 'Try the beta'
-  if (application.statut === 'Bêta sur invitation') return 'Ask for an invitation'
+  if (application.statut === 'Disponible sur invitation') return `Go to ${application.name}`
   return null
 }
 
@@ -67,18 +66,10 @@ function OutilsPageEn() {
     <div>
       <section className="border-b-2 border-text">
         <div className="mx-auto w-full max-w-7xl px-6 py-20 sm:py-28">
-          <p className="label text-text/60">The proof</p>
-          <h1 className="display-xl mt-6">The applications</h1>
+          <h1 className="display-xl">The applications</h1>
           <p className="chapeau mt-8 max-w-2xl">
-            Each takes back one specific means. Thanks to a shared
-            organisation, using one funds all the others.
+            Epingl, Messag and Buul, then Epingl Agents for businesses.
           </p>
-          <Link
-            to="/en/projets"
-            className="label mt-8 inline-flex w-fit items-center gap-2 text-accent-primary hover:underline"
-          >
-            What your use funds <span aria-hidden>→</span>
-          </Link>
         </div>
       </section>
 
@@ -100,7 +91,7 @@ function OutilsPageEn() {
                   </p>
                   <div className="mt-6 flex items-center gap-5">
                     <AppIcone application={application} size="lg" />
-                    <h2 className="display-card sm:text-8xl">{application.name}<LienSection ancre={ancreApplication(application.name)} /></h2>
+                    <h2 className="display-card">{application.name}<LienSection ancre={ancreApplication(application.name)} /></h2>
                   </div>
                 </div>
 
@@ -114,12 +105,6 @@ function OutilsPageEn() {
                     <div className="flex gap-3">
                       <dt className="label shrink-0 opacity-60">For</dt>
                       <dd className="opacity-90">{application.pour}</dd>
-                    </div>
-                    <div className="flex gap-3">
-                      <dt className="label shrink-0 opacity-60">Pillar</dt>
-                      <dd className="opacity-90">
-                        {pilierEn[application.pilier]}
-                      </dd>
                     </div>
                     {application.prix ? (
                       <div className="flex gap-3">
@@ -139,14 +124,6 @@ function OutilsPageEn() {
                   ) : (
                     <p className="label mt-10 opacity-60">Not open yet</p>
                   )}
-                  {application.projet ? (
-                    <Link
-                      to="/en/paiement"
-                      className="label mt-6 inline-flex w-fit items-center gap-2 border-b-2 border-current pb-1 hover:opacity-70"
-                    >
-                      {application.projet} <span aria-hidden>→</span>
-                    </Link>
-                  ) : null}
                 </div>
               </div>
               {Demo ? (
@@ -158,31 +135,6 @@ function OutilsPageEn() {
           </section>
         )
       })}
-
-      <Conviction inverse />
-
-      <section id="what-connects-them" className="scroll-mt-6">
-        <div className="mx-auto w-full max-w-3xl px-6 py-20 sm:py-28">
-          <p className="label text-accent-primary">What connects them</p>
-          <h2 className="font-heading mt-6 text-4xl leading-tight sm:text-5xl">
-            Using one funds the next.
-          <LienSection ancre="what-connects-them" /></h2>
-          <div className="prose-editorial mt-10 text-text/85">
-            <p>
-              Thanks to a shared organisation, a single stream of funding keeps
-              every application alive. What you pay for one funds the others:
-              those that exist, those in beta, those on their way and those
-              still to be imagined.
-            </p>
-          </div>
-          <Link
-            to="/en/projets"
-            className="label mt-10 inline-flex w-fit items-center gap-3 border-2 border-text px-6 py-3 hover:bg-text hover:text-bg"
-          >
-            See the projects <span aria-hidden>→</span>
-          </Link>
-        </div>
-      </section>
     </div>
   )
 }

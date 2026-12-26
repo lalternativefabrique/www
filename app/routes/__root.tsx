@@ -19,7 +19,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          "L'Alternative Fabrique — l'alternative est possible, et cinq solutions la rendent déjà concrète.",
+          "L'Alternative Fabrique, la fabrique numérique souveraine : Epingl, Messag et Buul.",
       },
       // Social previews. Per-route head() overrides title/description above.
       { property: 'og:site_name', content: "L'Alternative Fabrique" },

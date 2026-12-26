@@ -1,21 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { ParticiperPage } from '@/components/ParticiperPage'
-import { seo } from '@/lib/seo'
-import { lireBesoins } from '@/server/couts'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/participer')({
-  loader: () => lireBesoins({ data: { lang: 'fr' } }),
-  component: Page,
-  head: () =>
-    seo({
-      title: "Participer — L'Alternative Fabrique",
-      description:
-        "Contribuer à L'Alternative Fabrique : financièrement, pour couvrir les coûts publiés des applications, ou par un conseil et une expertise ponctuels, librement choisis.",
-      path: '/participer',
-      alternate: { fr: '/participer', en: '/en/take-part' },
-    }),
+  beforeLoad: () => {
+    throw redirect({ to: '/pot', statusCode: 301 })
+  },
 })
-
-function Page() {
-  return <ParticiperPage besoins={Route.useLoaderData()} lang="fr" />
-}

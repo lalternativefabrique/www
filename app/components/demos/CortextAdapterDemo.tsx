@@ -166,7 +166,7 @@ export function CortextAdapterDemo({ locale }: { locale: Locale }) {
       <div className="flex flex-col gap-10 rounded-xl bg-background p-4 text-foreground sm:p-6">
         <div
           className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1.1fr_auto_1fr]"
-          aria-label="L'entreprise, cortext, l'intelligence artificielle"
+          aria-label="L'entreprise, Epingl Agents, l'intelligence artificielle"
         >
           <Column title="Votre entreprise" heading="Ce que vous savez faire">
             {company.map((c) => (
@@ -174,7 +174,7 @@ export function CortextAdapterDemo({ locale }: { locale: Locale }) {
             ))}
           </Column>
           <Wire active={lit.length > 0} />
-          <Column title="cortext" heading="L'agent" core>
+          <Column title="Epingl Agents" heading="L'agent" core>
             <Chip
               id="mission"
               active={on('mission')}

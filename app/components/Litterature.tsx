@@ -59,7 +59,7 @@ export function LitteraturePage({ locale }: { locale: Locale }) {
       </nav>
       {domaines.map((domaine) => (
         <section key={domaine.nom} id={domaine.ancre} className="scroll-mt-20 pt-16">
-          <h2 className="font-heading border-b-[3px] border-text pb-3 text-3xl uppercase sm:text-4xl">
+          <h2 className="font-heading border-b-[3px] border-text pb-3 text-3xl sm:text-4xl">
             {domaine.nom}
           </h2>
           <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">

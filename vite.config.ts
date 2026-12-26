@@ -28,7 +28,6 @@ const STATIC_PATHS = [
   '/pot',
   '/pot/merci',
   '/pot/annule',
-  '/paiement',
   '/a-propos',
   '/contact',
   '/mentions-legales',

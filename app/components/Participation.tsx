@@ -38,7 +38,7 @@ const copy = {
     entrees: [
       {
         dt: 'Ce que ça paie',
-        dd: "Les applications déjà créées, pour qu'elles continuent de tourner. Notre indépendance, sans investisseur. Et les projets suivants, dans l'ordre annoncé.",
+        dd: "L'hébergement et la maintenance des applications, puis leur développement.",
       },
       {
         dt: 'Ce que vous recevez',
@@ -101,7 +101,7 @@ const copy = {
     entrees: [
       {
         dt: 'What it pays for',
-        dd: 'The applications already built, so they keep running. Our independence, with no investor. And the next projects, in the announced order.',
+        dd: 'Hosting and maintaining the applications, then developing them further.',
       },
       {
         dt: 'What you get',

@@ -16,13 +16,8 @@ import type { ArticleCard } from './article-list'
 const STATIC_PATHS = [
   '/',
   '/outils',
-  '/projets',
   '/pot',
-  '/paiement',
-  '/couts',
   '/litterature',
-  '/coulisses',
-  '/participer',
   '/blog',
   '/a-propos',
   '/contact',
@@ -33,12 +28,8 @@ const STATIC_PATHS = [
 const EN_STATIC_PATHS = [
   '/en',
   '/en/outils',
-  '/en/projets',
-  '/en/paiement',
-  '/en/costs',
   '/en/literature',
   '/en/pot',
-  '/en/take-part',
   '/en/a-propos',
   '/en/contact',
   '/en/blog',
@@ -117,9 +108,8 @@ ${[...en]
 
   return `# L'Alternative Fabrique
 
-> Une revue et un ensemble d'applications pour reprendre nos moyens de produire
-> en ligne : connaissance, technique, communication, financement. Utiliser une
-> application finance les projets suivants.
+> La Fabrique conçoit et construit les outils numériques du quotidien : Epingl, l'espace de travail numérique, Messag,
+> la messagerie, et bientôt Buul, la recherche locale. Conçus et hébergés en France.
 
 ## Articles
 
@@ -129,11 +119,7 @@ ${enSection}## Pages
 
 - [Accueil](${SITE_URL}/)
 - [Les applications](${SITE_URL}/outils) — ce qui tourne déjà et ce que chacune prend en charge
-- [Les projets](${SITE_URL}/projets) — ce que les revenus des applications construisent
-- [Le financement](${SITE_URL}/pot) — le modèle de réinvestissement
-- [Les coûts](${SITE_URL}/couts) — ce que les applications coûtent chaque mois
-- [Participer](${SITE_URL}/participer) — nos besoins financiers et en compétences
-- [Les coulisses](${SITE_URL}/coulisses) — comment chaque application est née, dans l'ordre
+- [Le financement](${SITE_URL}/pot) — contribuer directement, à partir de 1 €
 - [Littérature technique](${SITE_URL}/litterature) — les standards et sources sur lesquels nous construisons
 - [À propos](${SITE_URL}/a-propos)
 - [Contact](${SITE_URL}/contact)
