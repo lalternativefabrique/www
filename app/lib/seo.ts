@@ -160,7 +160,7 @@ export function jsonLd(data: unknown) {
  * two unrelated things.
  */
 export const PRODUCT_URLS = [
-  'https://epingl.fr',
+  'https://alliag.fr',
   'https://messag.eco',
 ] as const
 
@@ -174,5 +174,5 @@ export const ORGANIZATION = {
   logo: `${SITE_URL}/apple-touch-icon.png`,
   sameAs: PRODUCT_URLS,
   description:
-    "La Fabrique conçoit et construit les outils numériques du quotidien : Epingl, l'espace de travail numérique, Messag, la messagerie, et bientôt Buul, la recherche locale.",
+    "La Fabrique conçoit et construit les outils numériques du quotidien : Alliag, l'espace de travail numérique, Messag, la messagerie, et bientôt Buul, la recherche locale.",
 } as const

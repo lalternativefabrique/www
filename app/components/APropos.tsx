@@ -42,7 +42,7 @@ const textes: Record<
             <p>Les premières applications de la Fabrique répondent à trois besoins :</p>
             <ul className={liste}>
               <li>
-                <strong>Epingl</strong> : réunir ses outils de travail, ses connaissances et son assistant intelligent dans un même environnement.
+                <strong>Alliag</strong> : réunir ses outils de travail, ses connaissances et son assistant intelligent dans un même environnement.
               </li>
               <li>
                 <strong>Messag</strong> : communiquer, organiser ses rendez-vous et gérer ses contacts.
@@ -125,7 +125,7 @@ const textes: Record<
             <p>The first applications of the Fabrique meet three needs:</p>
             <ul className={liste}>
               <li>
-                <strong>Epingl</strong>: bring your work tools, your knowledge and your intelligent assistant together in one environment.
+                <strong>Alliag</strong>: bring your work tools, your knowledge and your intelligent assistant together in one environment.
               </li>
               <li>
                 <strong>Messag</strong>: communicate, organise your appointments and manage your contacts.

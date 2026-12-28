@@ -8,7 +8,7 @@ import { LienSection } from '@/components/LienSection'
 const outilsSeo = seo({
   title: "Les applications — L'Alternative Fabrique",
   description:
-    "Les applications de L'Alternative Fabrique : Epingl, Messag, Buul et Epingl Agents.",
+    "Les applications de L'Alternative Fabrique : Alliag, Messag, Buul et Alliag Agent.",
   path: '/outils',
 })
 
@@ -64,7 +64,7 @@ function OutilsPage() {
         <div className="mx-auto w-full max-w-7xl px-6 py-20 sm:py-28">
           <h1 className="display-xl">Les applications</h1>
           <p className="chapeau mt-8 max-w-2xl">
-            Epingl, Messag et Buul, puis Epingl Agents pour les entreprises.
+            Alliag, Messag et Buul, puis Alliag Agent pour les entreprises.
           </p>
         </div>
       </section>

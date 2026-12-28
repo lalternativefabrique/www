@@ -15,13 +15,14 @@ export type Application = {
 
 export const applications: Application[] = [
   {
-    name: 'Epingl',
+    name: 'Alliag',
+    icone: '/images/apps/alliag.svg',
     statut: 'Disponible sur invitation',
-    url: 'https://epingl.fr',
+    url: 'https://alliag.fr',
     resume: "L'espace de travail numérique.",
     tagline: "Tout votre travail, au même endroit.",
     detail:
-      "Epingl réunit vos mails, votre agenda, vos documents et vos notes. Un mail devient une note, puis une tâche. Un site gardé se résume, puis se partage. Et pour écrire, vous avez de l'aide.",
+      "Alliag est un navigateur qui réunit vos mails, votre agenda, vos notes, vos fichiers et vos tâches. Google Docs, Notion et Slack s'y ouvrent aussi, épinglés dans le dock. L'assistant sait ce que vous avez ouvert et demande votre accord avant d'envoyer un mail.",
     pour: "Particuliers, indépendants et équipes",
     accent: 'primary',
   },
@@ -48,12 +49,14 @@ export const applications: Application[] = [
     accent: 'warm',
   },
   {
-    name: 'Epingl Agents',
-    statut: 'Bientôt',
+    name: 'Alliag Agent',
+    icone: '/images/apps/alliag.svg',
+    statut: 'Disponible sur invitation',
+    url: 'https://alliag.fr/agent',
     resume: 'Des agents pour son équipe.',
-    tagline: 'Vos agents, déclarés et gardés chez vous.',
+    tagline: 'Créez vos agents. Gardez la main.',
     detail:
-      "La version d'Epingl pour les entreprises : vous déclarez un agent, ses outils et ses clés, et il tourne.",
+      "Vous donnez un rôle à un agent, vous choisissez son modèle, vous l'essayez, puis vos logiciels l'appellent. Ce que vous ne lui avez pas accordé lui est refusé.",
     pour: 'Entreprises et équipes qui veulent leurs propres agents',
     accent: 'secondary',
   },
