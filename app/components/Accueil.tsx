@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
-import { EpinglParcours } from '@/components/EpinglParcours'
+import { AlliagDemo } from '@/components/AlliagDemo'
 import { Icone } from '@/components/Icone'
 import { Inscription } from '@/components/Inscription'
 import type { Locale } from '@/lib/i18n'
@@ -12,13 +12,13 @@ const textes = {
     rubrique: "L'Alternative Fabrique",
     titre: ['La fabrique', 'numérique souveraine.'],
     chapeau: 'La Fabrique conçoit et construit les outils numériques du quotidien. De leurs fondations techniques aux applications, nous maîtrisons leur développement pour les rendre indépendants et durables.',
-    ambition: "Notre écosystème prend forme autour d'Epingl, notre espace de travail, de Messag, notre messagerie, et de Buul, notre moteur de recherche en développement.",
+    ambition: "Notre écosystème prend forme autour d'Alliag, notre espace de travail, de Messag, notre messagerie, et de Buul, notre moteur de recherche en développement.",
     decouvrir: 'Découvrir les applications',
     demarche: 'Comprendre notre démarche',
     contact: '/contact',
     ecosysteme: {
       titre: 'Les applications de la Fabrique',
-      epingl: 'Votre espace de travail · Sur invitation',
+      alliag: 'Votre espace de travail · Sur invitation',
       messag: 'Toutes vos boîtes mail · Disponible',
       buul: 'Votre recherche · En développement',
       socle: 'Un socle technique commun',
@@ -44,15 +44,16 @@ const textes = {
     applications: {
       rubrique: 'Nos applications',
       titre: 'Des applications qui se complètent.',
-      texte: 'Epingl réunit les usages. Messag fournit la messagerie et Buul prépare le prochain volet : la recherche.',
+      texte: 'Alliag réunit les usages. Messag fournit la messagerie et Buul prépare le prochain volet : la recherche.',
       to: '/outils',
       lien: 'Toutes nos applications',
     },
-    epingl: {
+    alliag: {
       statut: 'Disponible sur invitation · Notre produit phare',
       accroche: 'Tout votre travail, au même endroit.',
-      texte: "Vos mails, votre agenda, vos documents et vos notes réunis. Une barre en bas de l'écran sait ce que vous avez ouvert : écrivez ce que vous voulez, l'assistant s'en charge et demande votre accord avant d'envoyer.",
-      lien: 'Aller sur Epingl',
+      texte: "Alliag est un navigateur qui réunit vos mails, votre agenda, vos notes, vos fichiers et vos tâches. Son assistant sait ce que vous avez ouvert. Il demande votre accord avant d'envoyer un mail ou de déplacer un rendez-vous.",
+      acces: 'Sur le web et sur Linux. macOS et mobile à venir.',
+      lien: 'Aller sur Alliag',
     },
     messag: {
       statut: 'Disponible',
@@ -88,7 +89,7 @@ const textes = {
       points: [
         ['Maîtrise', 'Les données sont hébergées en France, chez Scaleway et OVHcloud, dans le cadre du droit européen.'],
         ['Continuité', 'Nous concevons nos produits et les fondations qui les font tourner. Leurs évolutions se décident ici.'],
-        ['Compatibilité', 'Epingl est un navigateur : Google Docs, Notion, Word et Excel en ligne s’y ouvrent. Vous changez d’outil quand vous en avez envie.'],
+        ['Compatibilité', 'Alliag est un navigateur : Google Docs, Notion, Word et Excel en ligne s’y ouvrent. Vous changez d’outil quand vous en avez envie.'],
       ],
     },
     suite: {
@@ -104,13 +105,13 @@ const textes = {
     rubrique: "L'Alternative Fabrique",
     titre: ['The sovereign', 'digital workshop.'],
     chapeau: 'The workshop designs and builds everyday digital tools. From their technical foundations to the applications, we control their development to make them independent and lasting.',
-    ambition: 'Our ecosystem is taking shape around Epingl, our workspace, Messag, our mail, and Buul, our search engine in development.',
+    ambition: 'Our ecosystem is taking shape around Alliag, our workspace, Messag, our mail, and Buul, our search engine in development.',
     decouvrir: 'Discover the applications',
     demarche: 'Understand our approach',
     contact: '/en/contact',
     ecosysteme: {
       titre: 'The applications of the workshop',
-      epingl: 'Your workspace · By invitation',
+      alliag: 'Your workspace · By invitation',
       messag: 'All your mailboxes · Available',
       buul: 'Your search · In development',
       socle: 'A shared technical foundation',
@@ -136,15 +137,16 @@ const textes = {
     applications: {
       rubrique: 'Our applications',
       titre: 'Applications that complete each other.',
-      texte: 'Epingl brings everyday uses together. Messag provides the mail and Buul prepares the next step: search.',
+      texte: 'Alliag brings everyday uses together. Messag provides the mail and Buul prepares the next step: search.',
       to: '/en/outils',
       lien: 'All our applications',
     },
-    epingl: {
+    alliag: {
       statut: 'Available by invitation · Our flagship product',
       accroche: 'All your work, in one place.',
-      texte: 'Your mail, calendar, documents and notes together. A bar at the bottom of the screen knows what you have open: write what you want, the assistant takes care of it and asks before sending.',
-      lien: 'Go to Epingl',
+      texte: 'Alliag is a browser that brings together your mail, calendar, notes, files and tasks. Its assistant knows what you have open. It asks for your approval before sending an email or moving an event.',
+      acces: 'On the web and on Linux. macOS and mobile to come.',
+      lien: 'Go to Alliag',
     },
     messag: {
       statut: 'Available',
@@ -180,7 +182,7 @@ const textes = {
       points: [
         ['Control', 'Data is hosted in France, with Scaleway and OVHcloud, under European law.'],
         ['Continuity', 'We design our products and the foundations that run them. Their evolution is decided here.'],
-        ['Compatibility', 'Epingl is a browser: Google Docs, Notion, Word and Excel online open in it. You switch tools when you want to.'],
+        ['Compatibility', 'Alliag is a browser: Google Docs, Notion, Word and Excel online open in it. You switch tools when you want to.'],
       ],
     },
     suite: {
@@ -237,7 +239,7 @@ function Drapeau() {
 
 type TextesEcosysteme = {
   titre: string
-  epingl: string
+  alliag: string
   messag: string
   buul: string
   socle: string
@@ -249,15 +251,12 @@ function Ecosysteme({ t }: { t: TextesEcosysteme }) {
   return (
     <div className="bg-text p-5 text-bg sm:p-8">
       <p className={`${rubrique} text-bg/80`}>{t.titre}</p>
-      <a href="#epingl" className="mt-6 flex items-center justify-between gap-4 bg-peach p-5 text-text hover:bg-bg sm:p-6">
+      <a href="#alliag" className="mt-6 flex items-center justify-between gap-4 bg-peach p-5 text-text hover:bg-bg sm:p-6">
         <span>
-          <span className="block text-3xl font-bold">Epingl</span>
-          <span className="mt-2 block">{t.epingl}</span>
+          <span className="block text-3xl font-bold">Alliag</span>
+          <span className="mt-2 block">{t.alliag}</span>
         </span>
-        <svg viewBox="0 0 24 32" aria-hidden className="h-12 w-9 shrink-0">
-          <path d="M12 16v14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          <circle cx="12" cy="9" r="8" fill="currentColor" />
-        </svg>
+        <img src="/images/apps/alliag.svg" alt="" width={56} height={56} className="size-14 shrink-0" />
       </a>
       <div className="mt-3 grid grid-cols-2 gap-3">
         {([['Messag', t.messag], ['Buul', t.buul]] as const).map(([nom, role]) => (
@@ -323,17 +322,18 @@ export function Accueil({ locale }: { locale: Locale }) {
           </div>
 
           <article
-            id="epingl"
+            id="alliag"
             className="mt-10 grid scroll-mt-6 items-center gap-10 border border-text/15 bg-warm p-5 sm:p-8 lg:grid-cols-[5fr_8fr] lg:gap-12"
           >
             <div>
-              <p className="w-fit border border-text/20 bg-bg px-3 py-1.5 text-sm font-semibold">{t.epingl.statut}</p>
-              <h3 className="display-lg mt-5">Epingl</h3>
-              <p className="mt-4 text-2xl leading-tight font-bold">{t.epingl.accroche}</p>
-              <p className="mt-4 text-text/80">{t.epingl.texte}</p>
-              <a href="https://epingl.fr" className={`${bouton} mt-7 bg-text text-bg hover:bg-accent-primary`}>{t.epingl.lien}</a>
+              <p className="w-fit border border-text/20 bg-bg px-3 py-1.5 text-sm font-semibold">{t.alliag.statut}</p>
+              <h3 className="display-lg mt-5">Alliag</h3>
+              <p className="mt-4 text-2xl leading-tight font-bold">{t.alliag.accroche}</p>
+              <p className="mt-4 text-text/80">{t.alliag.texte}</p>
+              <p className="mt-4 text-sm font-semibold">{t.alliag.acces}</p>
+              <a href="https://alliag.fr" className={`${bouton} mt-7 bg-text text-bg hover:bg-accent-primary`}>{t.alliag.lien}</a>
             </div>
-            <EpinglParcours locale={locale} />
+            <AlliagDemo locale={locale} />
           </article>
 
           <div className="mt-5 grid gap-5 lg:grid-cols-2">

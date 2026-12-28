@@ -5,7 +5,7 @@ import { ORGANIZATION, SITE_URL, jsonLd, seo } from '@/lib/seo'
 const homeSeo = seo({
   title: "L'Alternative Fabrique — La fabrique numérique souveraine",
   description:
-    "Les outils numériques du quotidien : Epingl, l'espace de travail numérique, Messag, la messagerie, et bientôt Buul, la recherche locale. Conçus et hébergés en France.",
+    "Les outils numériques du quotidien : Alliag, l'espace de travail numérique, Messag, la messagerie, et bientôt Buul, la recherche locale. Conçus et hébergés en France.",
   path: '/',
 })
 

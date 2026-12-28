@@ -10,13 +10,14 @@ export const statutEn: Record<Statut, string> = {
 
 export const applicationsEn: Application[] = [
   {
-    name: 'Epingl',
+    name: 'Alliag',
+    icone: '/images/apps/alliag.svg',
     statut: 'Disponible sur invitation',
-    url: 'https://epingl.fr',
+    url: 'https://alliag.fr',
     resume: "The digital workspace.",
     tagline: "All your work, in one place.",
     detail:
-      "Epingl brings together your mail, calendar, documents and notes. An email becomes a note, then a task. A saved site is summarised, then shared. And when you write, you get help.",
+      "Alliag is a browser that brings together your mail, calendar, notes, files and tasks. Google Docs, Notion and Slack open in it too, pinned to the dock. The assistant knows what you have open and asks for your approval before sending an email.",
     pour: "Individuals, independents and teams",
     accent: 'primary',
   },
@@ -43,12 +44,14 @@ export const applicationsEn: Application[] = [
     accent: 'warm',
   },
   {
-    name: 'Epingl Agents',
-    statut: 'Bientôt',
+    name: 'Alliag Agent',
+    icone: '/images/apps/alliag.svg',
+    statut: 'Disponible sur invitation',
+    url: 'https://alliag.fr/agent',
     resume: 'Agents for your team.',
-    tagline: 'Your agents, declared and kept on your side.',
+    tagline: 'Create your agents. Stay in control.',
     detail:
-      'Epingl for businesses: you declare an agent, its tools and its keys, and it runs.',
+      'You give an agent a role, choose its model and try it, then your software calls it. Anything you have not granted is refused.',
     pour: 'Companies and teams that want their own agents',
     accent: 'secondary',
   },
