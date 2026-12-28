@@ -4,6 +4,6 @@
 # was live when. No deploy reads it: the node keeps a rolled image on
 # its own until deploy.yaml changes that service's tag. Editing this
 # file changes nothing: the next roll overwrites it.
-# last updated: 2026-12-26T10:06:40Z
+# last updated: 2026-12-28T07:51:03Z
 tags:
-  lalternative-www: "20261226-1004-32b6185c2f7c"
+  lalternative-www: "20261228-0746-09d82f848057"
